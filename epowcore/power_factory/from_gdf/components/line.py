@@ -59,7 +59,7 @@ def create_line(self, tline: TLine) -> bool:
     # Standard type cables for low voltage grids have a rating of 1kV
     rating_from_bus = pf_from_bus.GetAttribute("uknom")  # kV
     pf_line_type.SetAttribute("uline", rating_from_bus)
-    pf_line_type.SetAttribute("sline", tline.rating / rating_from_bus)
+    pf_line_type.SetAttribute("sline", tline.rated_current_fb(rating_from_bus))
     pf_line_type.SetAttribute("rline0", zero_sequence_transform(tline.r0))
     pf_line_type.SetAttribute("xline0", zero_sequence_transform(tline.x0))
     pf_line_type.SetAttribute("bline0", zero_sequence_transform(tline.b0))

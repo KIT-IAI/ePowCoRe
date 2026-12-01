@@ -520,16 +520,16 @@ class PandapowerModel:
             )
         else:
             network_frequency = core_model.base_frequency
-            # Calculate rated current
+            # Use the explicit thermal current rating or calculate it from the MVA rating
             voltage = from_bus[0].nominal_voltage
 
-            if voltage <= 0:
+            if tline.rated_current is None and voltage <= 0:
                 raise ValueError(
                     f"Line '{tline.name}' cannot be exported because the nominal "
                     f"voltage must be greater than zero, got {voltage} kV."
                 )
 
-            rated_current = tline.rating / (math.sqrt(3) * voltage)
+            rated_current = tline.rated_current_fb(voltage)
 
             # Create line in pandapower network
             pandapower.create_line_from_parameters(
@@ -849,6 +849,6 @@ class PandapowerModel:
             element=switch_other_component.uid,
             et=switch_et,
             closed=True,
-            in_ka=tline.rating * 1000 / voltage,
+            in_ka=tline.rated_current_fb(voltage),
         )
         return True
