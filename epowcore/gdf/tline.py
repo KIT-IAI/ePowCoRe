@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 
 from epowcore.generic.constants import Platform
@@ -27,6 +28,9 @@ class TLine(Component):
     """Zero sequence susceptance in uS per km. Absolute value if length is None."""
     rating: float
     """Rating of the line in MVA."""
+    rated_current: float | None = None
+    """Thermal current rating of a single line in kA.
+    Calculated from [rating] and the nominal voltage if None (see [rated_current_fb])."""
     rating_short_term: float | None = None
     """Rating of the line in MVA."""
     rating_emergency: float | None = None
@@ -82,6 +86,25 @@ class TLine(Component):
         if factor is None:
             raise ValueError("No default value found for `b0` calculation!")
         return self.b1 * factor
+
+    def rated_current_fb(self, voltage: float) -> float:
+        """Fallback for [rated_current] (thermal current rating). Returns attribute if not None.
+        Otherwise, calculates the value from the apparent power [rating] and the given
+        line-to-line voltage: I = S / (sqrt(3) * U).
+
+        :param voltage: Nominal line-to-line voltage of the line in kV.
+        :type voltage: float
+        :return: The given or calculated thermal current rating in kA.
+        :rtype: float
+        """
+        if self.rated_current is not None:
+            return self.rated_current
+        if voltage <= 0:
+            raise ValueError(
+                f"Cannot calculate `rated_current` of line '{self.name}': "
+                f"voltage must be greater than zero, got {voltage} kV."
+            )
+        return self.rating / (math.sqrt(3) * voltage)
 
     def rating_short_term_fb(self, platform: Platform | None = None, log: bool = True) -> float:
         """Fallback property for [rating_short_term]. Returns attribute if not None.
