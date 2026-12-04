@@ -12,7 +12,6 @@ PATH = pathlib.Path(__file__).parent.resolve()
 def main() -> None:
     model_name = "IEEE39"
     study_case_name = None
-    frequency = 50.0
     log_path = str(PATH.parent / f"pf_geojson_{model_name}.log")
 
     pf_converter = PowerFactoryConverter()

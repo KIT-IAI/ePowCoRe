@@ -34,11 +34,6 @@ class PowerFactoryExtractor:
         """Id for the elements extracted to the core model"""
         self.graph = nx.Graph()
         """Graph for PowerFactory elements"""
-        self.core_model = CoreModel(
-            base_frequency=frequency,
-            name=project_name,
-        )
-        """Collects the extracted values"""
 
         # Get the PowerFactory Application
         if app is None:
@@ -74,9 +69,10 @@ class PowerFactoryExtractor:
         if self.pf_grid is None:
             raise ValueError(f"No network ElmNet found in PowerFactory project '{project_name}'.")
         self.core_model = CoreModel(
-            base_frequency=float(self.pf_grid.GetAttribute("frnom"))
+            base_frequency=float(self.pf_grid.GetAttribute("frnom")),
+            name=project_name,
         )
-
+        """collects the extracted values"""
         use_load_flow = Configuration().get("PowerFactory.USE_LOAD_FLOW")
 
         if use_load_flow and study_case_name is None:
