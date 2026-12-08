@@ -55,7 +55,11 @@ class PandapowerModel:
             net=self.network,
             name=bus.name,
             index=bus.uid,
-            geodata=bus.coords,
+            geodata=(
+            (bus.coords[1], bus.coords[0])
+            if bus.coords is not None
+            else None
+            ),
             vn_kv=bus.nominal_voltage,
             type=pandapower_type,
             zone=None,
@@ -536,7 +540,11 @@ class PandapowerModel:
                 net=self.network,
                 name=tline.name,
                 index=tline.uid,
-                geodata=tline.coords,
+                geodata=(
+                [(lon, lat) for lat, lon in tline.coords]
+                if isinstance(tline.coords, list) and len(tline.coords) >= 2
+                else None
+                ),
                 from_bus=from_bus[0].uid,
                 to_bus=to_bus[0].uid,
                 length_km=tline.length,

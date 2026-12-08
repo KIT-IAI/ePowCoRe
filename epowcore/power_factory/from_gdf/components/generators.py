@@ -217,7 +217,7 @@ def create_static_generator(self, gen: StaticGenerator) -> bool:
     pf_gen.SetAttribute("cQ_min", gen.q_min)
     pf_gen.SetAttribute("cQ_max", gen.q_max)
     if gen.coords is not None:
-        pf_gen.GPSlon = gen.coords[0]
-        pf_gen.GPSlat = gen.coords[1]
+        pf_gen.GPSlon = gen.coords[1]
+        pf_gen.GPSlat = gen.coords[0]
 
     return True

@@ -1,6 +1,7 @@
 import pandas as pd
 import pandapower
 import math
+import json
 from epowcore.gdf.bus import Bus, BusType, LFBusType
 from epowcore.gdf.core_model import CoreModel
 from epowcore.gdf.external_grid import ExternalGrid, ExternalGridType
@@ -26,8 +27,20 @@ from epowcore.gdf.impedance import Impedance
 class PandapowerExtractor:
     """Extract a pandapower network into a GDF CoreModel."""
 
-    def __init__(self, network: pandapower.pandapowerNet) -> None:
+    def __init__(
+        self, network: pandapower.pandapowerNet, *, geodata_is_wgs84: bool = False
+    ) -> None:
+        """Extract a pandapower network into a GDF CoreModel.
+
+        Set geodata_is_wgs84=True when the source coordinates
+        are known to use WGS 84.
+
+        Unknown or schematic coordinates are not imported.
+        Projected coordinates must be transformed to WGS 84
+        before importing.
+        """
         self.network = network
+        self.geodata_is_wgs84 = geodata_is_wgs84
 
         self.core_model = CoreModel(
             base_frequency=network.f_hz,
@@ -78,6 +91,54 @@ class PandapowerExtractor:
 
         return float(value)
 
+    @staticmethod
+    def _coordinate_pair(value) -> tuple[float, float] | None:
+        """Convert a WGS84 (longitude, latitude) position to GDF order."""
+        if not isinstance(value, (list, tuple)) or len(value) not in (2, 3):
+            return None
+        try:
+            lon, lat = float(value[0]), float(value[1])
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if not (math.isfinite(lon) and math.isfinite(lat)):
+            return None
+        if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+            return None
+        return lat, lon
+
+    def _extract_coordinates(
+        self, geo, geometry_type: str
+    ) -> tuple[float, float] | list[tuple[float, float]] | None:
+        """Read a GeoJSON geometry, assuming geographic WGS84 coordinates.
+
+        Missing, malformed and out-of-range geometries are not imported.
+        Schematic or projected coordinates must be excluded or transformed
+        before import; numeric ranges alone cannot identify their CRS.
+        """
+        if not self.geodata_is_wgs84:
+            return None
+        if isinstance(geo, str):
+            try:
+                geo = json.loads(geo)
+            except ValueError:
+                return None
+        if not isinstance(geo, dict) or geo.get("type") != geometry_type:
+            return None
+        coordinates = geo.get("coordinates")
+        if geometry_type == "Point":
+            return self._coordinate_pair(coordinates)
+        if geometry_type == "LineString":
+            if not isinstance(coordinates, (list, tuple)) or len(coordinates) < 2:
+                return None
+            route = []
+            for point in coordinates:
+                converted = self._coordinate_pair(point)
+                if converted is None:
+                    return None
+                route.append(converted)
+            return route
+        return None
+
     def _extract_buses(self) -> None:
         slack_bus_indices = set(
             self.network.ext_grid["bus"].astype(int).tolist()
@@ -101,6 +162,7 @@ class PandapowerExtractor:
             bus = Bus(
                 uid=self.uid,
                 name=str(name),
+                coords=self._extract_coordinates(row.get("geo"), "Point"),
                 nominal_voltage=float(row["vn_kv"]),
                 lf_bus_type=lf_bus_type,
                 bus_type=bus_type,
@@ -449,6 +511,7 @@ class PandapowerExtractor:
             line = TLine(
                 uid=self.uid,
                 name=str(name),
+                coords=self._extract_coordinates(row.get("geo"), "LineString"),
                 length=float(row["length_km"]),
                 r1=float(row["r_ohm_per_km"]),
                 x1=float(row["x_ohm_per_km"]),
