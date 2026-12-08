@@ -177,3 +177,56 @@ Export
 * :code:`_pre_export(gdf: CoreModel) -> CoreModel`: Pre-processing of the generic data format like replacing references with the actual objects. This is called before the export process is started and can be used to modify the generic data format before it is converted.
 * :code:`_export(gdf: CoreModel) -> Model`: Export process of the generic data format. This is called after the pre-processing and should convert the generic data format to the model. Optimally, this is just a mapping from the generic data format components to the model components.
 * :code:`_post_export(gdf: CoreModel) -> CoreModel`: Post processing of the generic data format after the export process. This is called after the export process is finished and can be used to add additional components to the generic data format or to modify the existing components.
+
+
+JSON Schema Validation
+----------------------
+
+GDF JSON files can be validated using JSON Schema Draft 2020-12.
+The schema files are located in ``epowcore/gdf/schemas/``.
+
+Available schemas:
+
+* ``gdf.schema.json``: Complete GDF version 1 model.
+* ``component.schema.json``: Common component attributes.
+* ``connection.schema.json``: Connections and connector names.
+* ``bus.schema.json``: Bus-specific attributes.
+* ``tline.schema.json``: Transmission line attributes.
+* ``port.schema.json``: Subsystem port attributes.
+
+Nested subsystems are validated recursively.
+
+Usage
+^^^^^
+
+Install the development dependencies before using the validation utility.
+
+Validate a complete GDF JSON file:
+
+.. code-block:: bash
+
+   python -m epowcore.gdf.schema_validation tests/models/gdf/IEEE39_gdf.json
+
+Validate an individual bus component JSON file:
+
+.. code-block:: bash
+
+   python -m epowcore.gdf.schema_validation bus.json --schema bus.schema.json
+
+Schema references are resolved locally without requiring internet access.
+
+The validation utility returns exit code 0 for valid files and
+exit code 1 for invalid files. Validation errors include the
+location and description of the invalid data.
+
+Limitations
+^^^^^^^^^^^
+
+* Only GDF version 1 is supported.
+* Legacy files without a version attribute are rejected.
+* Other component types are validated using the common component schema.
+* Coordinate structure is validated, but not the coordinate reference system.
+* Graph consistency, component reference integrity and electrical
+  plausibility require additional application-level checks.
+* Schema validation is optional and is not automatically executed
+  during model conversion.

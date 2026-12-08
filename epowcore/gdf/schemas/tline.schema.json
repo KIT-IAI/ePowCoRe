@@ -1,0 +1,82 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/KIT-IAI/ePowCoRe/main/epowcore/gdf/schemas/tline.schema.json",
+    "title": "GDF Transmission Line",
+    "type": "object",
+    "allOf": [
+        {
+            "$ref": "component.schema.json"
+        }
+    ],
+    "required": [
+        "r1",
+        "x1",
+        "b1",
+        "rating"
+    ],
+    "properties": {
+        "length": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "r1": {
+            "type": "number"
+        },
+        "x1": {
+            "type": "number"
+        },
+        "b1": {
+            "type": "number"
+        },
+        "r0": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "x0": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "b0": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "rating": {
+            "type": "number"
+        },
+        "rating_short_term": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "rating_emergency": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "parallel_lines": {
+            "type": "integer"
+        },
+        "angle_min": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "angle_max": {
+            "type": [
+                "number",
+                "null"
+            ]
+        }
+    }
+}

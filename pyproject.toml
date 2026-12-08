@@ -35,6 +35,8 @@ dev = [
     "pylint",
     "isort",
     "pre-commit",
+    "jsonschema>=4.26.0",
+    "referencing>=0.37.0",
 ]
 pypsa = [
     "pypsa",
@@ -55,3 +57,6 @@ line-length = 100
 [tool.isort]
 profile = "black"
 line_length = 100
+
+[tool.setuptools.package-data]
+"epowcore.gdf" = ["schemas/*.schema.json"]

@@ -1,0 +1,17 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/KIT-IAI/ePowCoRe/main/epowcore/gdf/schemas/port.schema.json",
+    "title": "GDF Port",
+    "type": "object",
+    "allOf": [
+        {
+            "$ref": "component.schema.json"
+        }
+    ],
+    "properties": {
+        "connection_component": {
+            "type": "integer",
+            "minimum": 0
+        }
+    }
+}
