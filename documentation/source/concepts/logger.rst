@@ -3,7 +3,8 @@ Logger
 
 To better understand the changes being applied to a model during the conversion from one format to another, ``epowcore.generic.logger`` implements a singleton logger class.
 
-The ``Logger.new(name, selected, print_to_console)`` method returns an integer value as a handle. This handle can later be used to select the logger again or to close it.
+The ``Logger.new(name, selected, print_to_console)`` method returns an integer value as a handle.
+This handle can later be used to select the logger again or to close it.
 
 ``Logger.get().save_to_file(filename)`` saves the log to a file with the name of the logger as the first line.
 

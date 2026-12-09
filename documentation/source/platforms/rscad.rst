@@ -21,8 +21,10 @@ Connections
 ^^^^^^^^^^^
 RSCAD FX allows connecting components by having two buses with the same name and connecting the components to those buses.
 This is used in the ``RscadCanvasDrawer`` to create connections without having to draw wires on the canvas.
-After all buses have their own hierarchy with the components directly connected to them, the subgraphs of connected nodes can be merged into higher hierarchies. (see ``RscadCanvasDrawer.bus_hierarchies_to_hierarchy``).
-All bus components that are only connected are then placed at the same spot to connect them. The other bus components are placed at the connection points of the bus components they are connected to.
+After all buses have their own hierarchy with the components directly connected to them, the subgraphs of connected nodes can be merged into higher hierarchies.
+(see ``RscadCanvasDrawer.bus_hierarchies_to_hierarchy``).
+All bus components that are only connected are then placed at the same spot to connect them.
+The other bus components are placed at the connection points of the bus components they are connected to.
 
 Supported Components
 --------------------

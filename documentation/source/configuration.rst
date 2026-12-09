@@ -3,7 +3,8 @@ Configuration
 Some importers and exporters require default values to use during conversion.
 These values are stored in the configuration file to allow for overriding.
 
-The configuration files use the YAML format. The default values are store in the `config.yml` file. 
+The configuration files use the YAML format.
+The default values are store in the `config.yml` file.
 `Configuration.get(key)` will return the highest priority value for the given key.
 
 Keys are separated by periods, for example `a.b.0` will return the number 1 from the following configuration:

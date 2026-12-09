@@ -7,7 +7,8 @@ It is fully serializable to JSON and can represent the model blocks and their (n
 Core model
 --------------
 
-The ``CoreModel`` class defines the energy system model in the GDF. It contains metadata, the components of the system and their relations to each other.
+The ``CoreModel`` class defines the energy system model in the GDF.
+It contains metadata, the components of the system and their relations to each other.
 The core of this model representation is based on a `NetworkX <https://networkx.org/>`_ graph, which is serialized to JSON.
 
 The **nodes** of this graph are component objects such as loads, buses or generators.
@@ -45,7 +46,8 @@ The edges connecting the transformer to the buses are defined as follows:
    ]
 
 Each edge contains a dictionary that maps the ``uid`` of the relevant component to the connectors involved.
-In this example, the buses don't distinguish between connections. Thus, only the connector names of the transformer are included in the dictionary.
+In this example, the buses don't distinguish between connections.
+Thus, only the connector names of the transformer are included in the dictionary.
 
 This approach also allows multiple connections between two components with a single edge.
 In this case, the connector names are matched based on their position in the lists:
@@ -63,12 +65,15 @@ The edge data maps the output of component ``0`` to the input of component ``1``
 Components
 ----------
 
-Most of the GDF components are based on their PowerFactory counterparts. The base component has the following fields:
+Most of the GDF components are based on their PowerFactory counterparts.
+The base component has the following fields:
 
 * :code:`uid`: The unique identifier of the component (integer).
 * :code:`name`: The name of the component.
-* :code:`coords` (optional): The geographic coordinates of the component in the model. This can be a tuple of floats to represent a point or a list of float tuples to represent a route.
-* :code:`connector_names`: The expected names for the connectors of the component. Not set for all components.
+* :code:`coords` (optional): The geographic coordinates of the component in the model.
+  This can be a tuple of floats to represent a point or a list of float tuples to represent a route.
+* :code:`connector_names`: The expected names for the connectors of the component.
+  Not set for all components.
 
 The ``CoreModel`` class expects the uid to be positive and unique in the entire model -- including subsystems.
 The uid of a component is used to identify the component in the data field of the edges.
@@ -76,16 +81,15 @@ The uid of a component is used to identify the component in the data field of th
 The use of NetworkX for the main core model requires that components must be hashable.
 Since the components are implemented as dataclasses, they need to have ``unsafe_hash=True`` or a custom hash function to be defined.
 As noted in `Python dataclass <https://docs.python.org/3/library/dataclasses.html>`_, this requires the class to be functionally immutable.
-As of now, this immutability is not enforced. However, Components are usually created, removed or replaced -- not mutated.
+As of now, this immutability is not enforced.
+However, Components are usually created, removed or replaced -- not mutated.
 
 
 Default Values
 ^^^^^^^^^^^^^^
 
-Dealing with many different data formats and modeling approaches, means that the same conceptual model,
-such as a transmission line, can be defined by vastly different underlying mathematical models with different parameter sets.
-This circumstance requires the generic component models to be flexible enough to incorporate the relevant details for as many platforms as possible
-but also not require all details, since some platforms might not provide the information required by others.
+Dealing with many different data formats and modeling approaches, means that the same conceptual model, such as a transmission line, can be defined by vastly different underlying mathematical models with different parameter sets.
+This circumstance requires the generic component models to be flexible enough to incorporate the relevant details for as many platforms as possible but also not require all details, since some platforms might not provide the information required by others.
 
 To solve this issue, component classes can define their attributes as optional by allowing ``None`` values.
 When importing data from a platform that does not provide a value for such an attribute, it stays as ``None``.
@@ -133,7 +137,8 @@ The figures below illustrate this mechanism:
 .. image:: img/subsystemsNports.png
   :alt: A minimal example for the subsystem and port implementation.
 
-**Figure A** shows the base case without any subsystems. The components are identified via their uid and the yellow boxes show the edge data for the corresponding connections.
+**Figure A** shows the base case without any subsystems.
+The components are identified via their uid and the yellow boxes show the edge data for the corresponding connections.
 
 **Figure B** shows the result of creating a new subsystem with the LV Bus component:
 In addition to the ``Subsystem`` component, a ``Port`` component is created in this subsystem referencing the transformer (``connection_component=2``) outside the subsystem.
@@ -145,7 +150,8 @@ However, since only one edge between two components is allowed, **the two edges 
 This is achieved by concatenating the connector names defined in the original edges.
 
 **Figure D** shows the result of creating a new subsystem with the transformer:
-Each bus is represented by a separate ``Port`` component. Otherwise, this is analogous to the case in Figure B.
+Each bus is represented by a separate ``Port`` component.
+Otherwise, this is analogous to the case in Figure B.
 
 .. toctree::
    :maxdepth: 1

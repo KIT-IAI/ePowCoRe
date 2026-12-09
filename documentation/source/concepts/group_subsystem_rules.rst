@@ -1,8 +1,7 @@
 Subsystem Group Rules
 =====================
 Subsystem Group Rules allow components to be grouped together in a subsystem if they match a rule set.
-This can be useful for grouping common collections of components together
-that might need to be further modified during export to another format.
+This can be useful for grouping common collections of components together that might need to be further modified during export to another format.
 
 The rules are defined in a :doc:`/configuration` file under the path `GDF.GroupRules` as a list of rules.
 
@@ -35,17 +34,19 @@ In the example above, the core component has a connection named "A" that connect
 "Component 1" has a connection named "B" that connects to "Component 2".
 If the connections were reversed, then the rule set would not match.
 
-If multiple components match a rule set, from the same core component,
-then all matching components are moved in the same subsystem.
+If multiple components match a rule set, from the same core component, then all matching components are moved in the same subsystem.
 
 Rules Format
 ------------
 * *name*: The name of the rule set
-* *priority*: The priority of the rule set. Higher priority rule sets are matched first.
+* *priority*: The priority of the rule set.
+  Higher priority rule sets are matched first.
 * inner: One of "include", "remove" or "ignore"
-    * *include*: All-matching rules are inserted for each distance lower than the highest distance specified in the rules without defined rules. This moves the components in the subsystem to the core component.
+    * *include*: All-matching rules are inserted for each distance lower than the highest distance specified in the rules without defined rules.
+      This moves the components in the subsystem to the core component.
     * *remove*: Remove inner components but keep their connections by directly connecting their neighbors. 
-    * *ignore*: Ignore inner components. This is the default.
+    * *ignore*: Ignore inner components.
+      This is the default.
 * *rules*: A list of matching rules
 
 Rule:
