@@ -160,37 +160,40 @@ Each bus is represented by a separate ``Port`` component. Otherwise, this is ana
 ConverterBase
 -------------
 
-The ``ConverterBase`` class provides a common lifecycle for conversions
-to and from the Generic Data Format.
+To make the converters to and from the generic format easier to implement, the :code:`ConverterBase` class provides helper methods.
+The class defines a common structure for the import and export process, with :code:`_import` and :code:`_export` marked as abstract methods.
+The generic TypeVar :code:`Model` represents the external model or an identifier or description of it, depending on the format and the provided API.
 
-The generic type parameter ``Model`` represents the external model
-or an identifier or description of that model.
-
-For a step-by-step guide to implementing a new converter, including
-model types, method overrides and state management, see
-:doc:`conversion_implementation_guide`.
+For a step-by-step guide to implementing a new converter, including model types, method overrides, state management and conversion logging, see :doc:`conversion_implementation_guide`.
 
 Import
 ^^^^^^
 
-* ``to_gdf(model: Model, log_path=None) -> CoreModel``:
-  Executes the complete import lifecycle.
-* ``_pre_import(model: Model) -> Model``:
-  Prepares the external model.
-* ``_import(model: Model) -> CoreModel``:
-  Converts the external model to GDF.
-* ``_post_import(core_model: CoreModel) -> None``:
-  Modifies the imported GDF model in place.
+* :code:`to_gdf(model: Model, log_path: str | None = None) -> CoreModel`: Entire process of converting the model to the generic data format.
+  The default implementation calls :code:`_pre_import`, :code:`_import` and :code:`_post_import` in that order and returns the resulting core model.
+  It also manages conversion logging and debug visualization.
+* :code:`_pre_import(model: Model) -> Model`: Pre-processing of the model, for example resolving references or preparing external objects.
+  This is called before the import process starts and can be used to modify or prepare the model before conversion.
+  It returns the model to be passed to :code:`_import`.
+* :code:`_import(model: Model) -> CoreModel`: Import process of the model.
+  This is called after pre-processing and converts the model to the generic data format.
+  Ideally, this is mainly a mapping from the external model components and their connections to the generic data format.
+* :code:`_post_import(core_model: CoreModel) -> None`: Post-processing of the generic data format after the import process.
+  This is called after the model has been converted and can be used to add additional GDF components or modify existing ones as appropriate.
+  The core model is modified in place; the method's return value is not used.
 
 Export
 ^^^^^^
 
-* ``from_gdf(core_model: CoreModel, name: str, log_path=None) -> Model``:
-  Executes the complete export lifecycle and copies the original
-  GDF model before preprocessing.
-* ``_pre_export(core_model: CoreModel, name: str) -> CoreModel``:
-  Prepares the copied GDF model for export.
-* ``_export(core_model: CoreModel, name: str) -> Model``:
-  Converts the GDF model to the target format.
-* ``_post_export(model: Model, name: str) -> Model``:
-  Finalizes and returns the external model.
+* :code:`from_gdf(core_model: CoreModel, name: str, log_path: str | None = None) -> Model`: Entire process of converting the generic data format to the external model.
+  The default implementation creates a deep copy of the core model and calls :code:`_pre_export`, :code:`_export` and :code:`_post_export` in that order.
+  It also manages conversion logging and debug visualization and returns the external model.
+* :code:`_pre_export(core_model: CoreModel, name: str) -> CoreModel`: Pre-processing of the generic data format, for example flattening subsystems or replacing unsupported components.
+  This is called before the export process starts and can be used to modify the copied generic data format before conversion.
+  It returns the core model to be passed to :code:`_export`.
+* :code:`_export(core_model: CoreModel, name: str) -> Model`: Export process of the generic data format.
+  This is called after pre-processing and converts the generic data format to the target model.
+  Ideally, this is mainly a mapping from the generic data format components and their connections to the external model.
+* :code:`_post_export(model: Model, name: str) -> Model`: Post-processing of the external model after the export process.
+  This is called after the model has been exported and can be used to finalize or validate the external model.
+  It returns the resulting external model.
