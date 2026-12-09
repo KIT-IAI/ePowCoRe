@@ -440,11 +440,8 @@ class PandapowerExtractor:
                     / 1000
                 )
 
-            rating = (
-                math.sqrt(3)
-                * from_bus.nominal_voltage
-                * float(row["max_i_ka"])
-            )
+            rated_current = float(row["max_i_ka"])
+            rating = math.sqrt(3) * from_bus.nominal_voltage * rated_current
 
             line = TLine(
                 uid=self.uid,
