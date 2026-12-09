@@ -207,11 +207,8 @@ Validate a complete GDF JSON file:
 
    python -m epowcore.gdf.schema_validation tests/models/gdf/IEEE39_gdf.json
 
-Validate an individual bus component JSON file:
-
-.. code-block:: bash
-
-   python -m epowcore.gdf.schema_validation bus.json --schema bus.schema.json
+The complete GDF schema automatically validates components using their corresponding component schemas.
+Individual component validation is not required when validating a complete GDF model.
 
 Schema references are resolved locally without requiring internet access.
 

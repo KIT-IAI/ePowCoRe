@@ -7,6 +7,7 @@ from epowcore.gdf.subsystem import Subsystem
 from epowcore.generic.singleton import Singleton
 from epowcore.jmdl.jmdl_converter import JmdlConverter
 from epowcore.jmdl.to_gdf.jmdl_import import JmdlModel
+from helpers.gdf_schema_validation import assert_valid_gdf_json
 
 
 class JmdlConnectionTest(unittest.TestCase):
@@ -115,6 +116,7 @@ class JmdlConnectionTest(unittest.TestCase):
 
         jmdl_converter = JmdlConverter()
         core_model = jmdl_converter.to_gdf(jmdl_model)
+        assert_valid_gdf_json(core_model)
         for e in core_model.graph.edges:
             print(core_model.graph.edges.data(e))
         print("---")

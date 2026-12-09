@@ -58,19 +58,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Path to the JSON file.",
     )
 
-    parser.add_argument(
-        "--schema",
-        default="gdf.schema.json",
-        help="Schema filename.",
-    )
-
     args = parser.parse_args(argv)
 
     try:
         data = json.loads(
             args.file.read_text(encoding="utf-8-sig")
         )
-        validator = get_validator(args.schema)
+        validator = get_validator()
 
     except (OSError, ValueError) as error:
         print(f"ERROR: {error}")
