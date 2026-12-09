@@ -67,7 +67,10 @@ Most of the GDF components are based on their PowerFactory counterparts. The bas
 
 * :code:`uid`: The unique identifier of the component (integer).
 * :code:`name`: The name of the component.
-* :code:`coords` (optional): The geographic coordinates of the component in the model. This can be a tuple of floats to represent a point or a list of float tuples to represent a route.
+* :code:`coords` (optional): Geographic coordinates in WGS 84
+  (EPSG:4326), stored as (latitude, longitude) in decimal degrees.
+  A tuple represents a point, a list of tuples represents a route,
+  and ``None`` indicates unavailable coordinates.
 * :code:`connector_names`: The expected names for the connectors of the component. Not set for all components.
 
 The ``CoreModel`` class expects the uid to be positive and unique in the entire model -- including subsystems.
@@ -78,6 +81,70 @@ Since the components are implemented as dataclasses, they need to have ``unsafe_
 As noted in `Python dataclass <https://docs.python.org/3/library/dataclasses.html>`_, this requires the class to be functionally immutable.
 As of now, this immutability is not enforced. However, Components are usually created, removed or replaced -- not mutated.
 
+Coordinate Handling
+^^^^^^^^^^^^^^^^^^^
+
+The GDF uses the WGS 84 geographic coordinate reference system
+(`EPSG:4326 <https://epsg.io/4326>`_).
+
+All geographic coordinates are stored in decimal degrees using
+the following order:
+
+.. code-block:: python
+
+   (latitude, longitude)
+
+Latitude ranges from -90 to +90 degrees, and longitude ranges
+from -180 to +180 degrees.
+
+A single geographic point is represented by a tuple:
+
+.. code-block:: python
+
+   coords = (49.0069, 8.4037)
+
+A geographic route, such as a transmission line, is represented
+by a list of coordinate tuples:
+
+.. code-block:: python
+
+   coords = [
+       (49.0069, 8.4037),
+       (49.0075, 8.4050),
+       (49.0080, 8.4060),
+   ]
+
+If geographic coordinates are unavailable, ``None`` is used.
+
+Importers must ensure that geographic coordinates follow the
+GDF coordinate reference system and coordinate order.
+
+Exporters must convert the GDF coordinates to the coordinate
+order and reference system required by the target platform.
+
+Coordinates from other reference systems must be transformed
+to EPSG:4326 before being stored in the GDF.
+
+Schematic positions and artificial plotting coordinates must
+not be interpreted as geographic coordinates.
+
+Platform-specific coordinate handling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **PowerFactory:** Geographic point coordinates are represented
+  using the ``GPSlat`` and ``GPSlon`` attributes.
+  Line routes are represented using ``GPScoords``.
+  The importer assumes that geographic coordinates are already
+  in WGS 84 (EPSG:4326). No CRS transformation is performed.
+* **pandapower:** WGS 84 geographic coordinates use the
+  (longitude, latitude) order and require coordinate reordering.
+* **PyPSA:** For WGS 84 geographic coordinates, x represents
+  longitude and y represents latitude.
+* **GeoJSON:** Geographic coordinates use the
+  (longitude, latitude) order.
+* **JMDL:** Geographic center coordinates use the
+  (latitude, longitude, altitude) order. Altitude is not stored
+  in the GDF.
 
 Default Values
 ^^^^^^^^^^^^^^

@@ -1,3 +1,4 @@
+
 import pandapower
 
 from epowcore.gdf.core_model import CoreModel
@@ -22,11 +23,17 @@ class PandapowerConverter(ConverterBase[PandapowerModel]):
         debug: bool = False,
         run_plausibility_check: bool = False,
         plausibility_output_path: str | None = None,
+        *,
+        geodata_is_wgs84: bool = False,
     ) -> None:
         super().__init__(debug=debug)
         self.run_plausibility_check = run_plausibility_check
         self.plausibility_output_path = plausibility_output_path
         self.plausibility_result: PlausibilityResult | None = None
+
+        # Import geographic coordinates only when the source
+        # is known to use WGS 84.
+        self.geodata_is_wgs84 = geodata_is_wgs84
 
     def from_gdf(
         self,
@@ -81,5 +88,8 @@ class PandapowerConverter(ConverterBase[PandapowerModel]):
         )
 
     def _import(self, model: PandapowerModel) -> CoreModel:
-        extractor = PandapowerExtractor(model.network)
+        extractor = PandapowerExtractor(
+            model.network,
+            geodata_is_wgs84=self.geodata_is_wgs84,
+        )
         return extractor.get_core_model()

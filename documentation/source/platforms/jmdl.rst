@@ -59,3 +59,21 @@ JMDL → GDF
 -----------
 The JMDL converter can import models from JMDL files and supports most component types and Super Blocks/Subsystems.
 The connections do not contain port names, but could probably be mapped as the JMDL format provides its own port names.
+
+
+Geographic Coordinates
+----------------------
+
+Geographic center coordinates are represented as
+(latitude, longitude, altitude).
+
+GDF uses WGS 84 (EPSG:4326) and stores coordinates
+as (latitude, longitude) in decimal degrees.
+
+Altitude is not retained in the GDF.
+
+Additional route coordinates are exported as geoPoints
+in the connection layout.
+
+Currently, the importer reads only the geographic center.
+Complete route reconstruction is not supported.
