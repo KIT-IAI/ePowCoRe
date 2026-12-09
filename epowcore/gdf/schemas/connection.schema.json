@@ -1,0 +1,16 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/KIT-IAI/ePowCoRe/main/epowcore/gdf/schemas/connection.schema.json",
+    "title": "GDF Connection",
+    "description": "Mapping of component UIDs to connector names.",
+    "type": "object",
+    "propertyNames": {
+        "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "additionalProperties": {
+        "type": "array",
+        "items": {
+            "type": "string"
+        }
+    }
+}
