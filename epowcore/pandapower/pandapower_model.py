@@ -55,7 +55,11 @@ class PandapowerModel:
             net=self.network,
             name=bus.name,
             index=bus.uid,
-            geodata=bus.coords,
+            geodata=(
+            (bus.coords[1], bus.coords[0])
+            if bus.coords is not None
+            else None
+            ),
             vn_kv=bus.nominal_voltage,
             type=pandapower_type,
             zone=None,
@@ -520,23 +524,27 @@ class PandapowerModel:
             )
         else:
             network_frequency = core_model.base_frequency
-            # Calculate rated current
+            # Use the explicit thermal current rating or calculate it from the MVA rating
             voltage = from_bus[0].nominal_voltage
 
-            if voltage <= 0:
+            if tline.rated_current is None and voltage <= 0:
                 raise ValueError(
                     f"Line '{tline.name}' cannot be exported because the nominal "
                     f"voltage must be greater than zero, got {voltage} kV."
                 )
 
-            rated_current = tline.rating / (math.sqrt(3) * voltage)
+            rated_current = tline.rated_current_fb(voltage)
 
             # Create line in pandapower network
             pandapower.create_line_from_parameters(
                 net=self.network,
                 name=tline.name,
                 index=tline.uid,
-                geodata=tline.coords,
+                geodata=(
+                [(lon, lat) for lat, lon in tline.coords]
+                if isinstance(tline.coords, list) and len(tline.coords) >= 2
+                else None
+                ),
                 from_bus=from_bus[0].uid,
                 to_bus=to_bus[0].uid,
                 length_km=tline.length,
@@ -849,6 +857,6 @@ class PandapowerModel:
             element=switch_other_component.uid,
             et=switch_et,
             closed=True,
-            in_ka=tline.rating * 1000 / voltage,
+            in_ka=tline.rated_current_fb(voltage),
         )
         return True

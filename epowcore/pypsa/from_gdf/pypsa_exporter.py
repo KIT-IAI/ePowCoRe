@@ -144,8 +144,8 @@ class PyPSAExporter:
         :rtype: bool
         """
 
-        bus_x = bus.coords[0] if not bus.coords is None else None
-        bus_y = bus.coords[1] if not bus.coords is None else None
+        bus_x = bus.coords[1] if not bus.coords is None else None
+        bus_y = bus.coords[0] if not bus.coords is None else None
 
         bus_name = self.pypsa_model.components.buses.add(
             name=bus.uid,

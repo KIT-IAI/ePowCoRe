@@ -9,6 +9,7 @@ from epowcore.generic.manipulation.flatten import flatten
 from epowcore.generic.singleton import Singleton
 from epowcore.jmdl.jmdl_converter import JmdlConverter
 from epowcore.jmdl.to_gdf.jmdl_import import JmdlModel
+from helpers.gdf_schema_validation import assert_valid_gdf_json
 
 
 class JmdlTest(unittest.TestCase):
@@ -69,6 +70,7 @@ class JmdlTest(unittest.TestCase):
         root = JmdlModel.from_dict(json_data)
         jmdl_converter = JmdlConverter()
         core_model = jmdl_converter.to_gdf(root)
+        assert_valid_gdf_json(core_model)
 
         load = next((x for x in core_model.graph.nodes if isinstance(x, Load)), None)
         self.assertEqual(load.coords, (1.0, 2.0))  # type: ignore
@@ -92,6 +94,7 @@ class JmdlTest(unittest.TestCase):
         root = JmdlModel.from_dict(json_data)
         jmdl_converter = JmdlConverter()
         core_model = jmdl_converter.to_gdf(root)
+        assert_valid_gdf_json(core_model)
 
         print(json.dumps(core_model.export_dict(), indent=2))
         print("\n\n#######################################\n\n")
@@ -107,6 +110,7 @@ class JmdlTest(unittest.TestCase):
         root = JmdlModel.from_dict(json_data)
         jmdl_converter = JmdlConverter()
         core_model = jmdl_converter.to_gdf(root)
+        assert_valid_gdf_json(core_model)
         ds_original = copy.deepcopy(core_model)
 
         # print(json.dumps(core_model.export_dict(), indent=2))

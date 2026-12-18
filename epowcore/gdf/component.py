@@ -17,8 +17,15 @@ class Component:
     name: str = field(hash=False)
     """Name of the component."""
 
-    coords: tuple[float, float] | list[tuple[float, float]] | None = field(hash=False, default=None)
-    """Coordinates of the component in the model."""
+    coords: tuple[float, float] | list[tuple[float, float]] | None = field(
+        hash=False, default=None
+    )
+    """Geographic coordinates in WGS 84 (EPSG:4326).
+
+    Coordinates are stored as (latitude, longitude) in decimal degrees.
+    A tuple represents a single point, and a list of tuples represents
+    a geographic route. None indicates unavailable coordinates.
+    """
     connector_names: ClassVar[list[str]] = []
     """List of connectors of the component."""
 

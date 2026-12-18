@@ -10,6 +10,7 @@ from pandapower.networks import example_multivoltage
 
 from epowcore.pandapower.pandapower_converter import PandapowerConverter
 from epowcore.pandapower.pandapower_model import PandapowerModel
+from helpers.gdf_schema_validation import assert_valid_gdf_json
 
 
 COMPONENT_TYPES = (
@@ -42,6 +43,7 @@ def roundtrip_network(reference_network):
     gdf = converter.to_gdf(
         PandapowerModel(network=reference_network)
     )
+    assert_valid_gdf_json(gdf)
 
     return converter.from_gdf(
         core_model=gdf,

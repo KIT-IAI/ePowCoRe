@@ -12,6 +12,7 @@ from epowcore.gdf.tline import TLine
 from epowcore.gdf.transformers.two_winding_transformer import TwoWindingTransformer
 from epowcore.gdf.switch import Switch
 import pandapower.networks as pn
+from helpers.gdf_schema_validation import assert_valid_gdf_json
 
 def test_import_bus_from_pandapower() -> None:
     net = pandapower.create_empty_network(
@@ -29,6 +30,7 @@ def test_import_bus_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     buses = core_model.type_list(Bus)
 
@@ -65,6 +67,7 @@ def test_import_load_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     loads = core_model.type_list(Load)
     buses = core_model.type_list(Bus)
@@ -103,6 +106,7 @@ def test_import_external_grid_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     external_grids = core_model.type_list(ExternalGrid)
     buses = core_model.type_list(Bus)
@@ -144,6 +148,7 @@ def test_import_static_generator_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     generators = core_model.type_list(StaticGenerator)
     buses = core_model.type_list(Bus)
@@ -189,6 +194,7 @@ def test_import_synchronous_machine_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     generators = core_model.type_list(SynchronousMachine)
     buses = core_model.type_list(Bus)
@@ -247,6 +253,7 @@ def test_import_line_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     lines = core_model.type_list(TLine)
     buses = core_model.type_list(Bus)
@@ -309,6 +316,7 @@ def test_import_two_winding_transformer_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     transformers = core_model.type_list(TwoWindingTransformer)
     buses = core_model.type_list(Bus)
@@ -363,6 +371,7 @@ def test_import_bus_switch_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     switches = core_model.type_list(Switch)
     buses = core_model.type_list(Bus)
@@ -420,6 +429,7 @@ def test_import_line_switch_from_pandapower() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     switches = core_model.type_list(Switch)
     lines = core_model.type_list(TLine)
@@ -441,6 +451,7 @@ def test_import_pandapower_example_network() -> None:
     core_model = PandapowerConverter().to_gdf(
         PandapowerModel(network=net)
     )
+    assert_valid_gdf_json(core_model)
 
     assert len(core_model.type_list(Bus)) == len(net.bus)
     assert len(core_model.type_list(Load)) == len(net.load)

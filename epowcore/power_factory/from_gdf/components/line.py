@@ -59,7 +59,7 @@ def create_line(self, tline: TLine) -> bool:
     # Standard type cables for low voltage grids have a rating of 1kV
     rating_from_bus = pf_from_bus.GetAttribute("uknom")  # kV
     pf_line_type.SetAttribute("uline", rating_from_bus)
-    pf_line_type.SetAttribute("sline", tline.rating / rating_from_bus)
+    pf_line_type.SetAttribute("sline", tline.rated_current_fb(rating_from_bus))
     pf_line_type.SetAttribute("rline0", zero_sequence_transform(tline.r0))
     pf_line_type.SetAttribute("xline0", zero_sequence_transform(tline.x0))
     pf_line_type.SetAttribute("bline0", zero_sequence_transform(tline.b0))
@@ -68,8 +68,10 @@ def create_line(self, tline: TLine) -> bool:
     pf_line.SetAttribute("nlnum", tline.parallel_lines)
     pf_line.SetAttribute("dline", tline.length)
     pf_line.SetAttribute("loc_name", tline.name)
-    if tline.coords is not None:
-        pf_line.GPScoords = [[coords[0], coords[1]] for coords in tline.coords]
+    if isinstance(tline.coords, list) and len(tline.coords) >= 2:
+        pf_line.GPScoords = [
+            [lat, lon] for lat, lon in tline.coords
+        ]
     # Set line type attribut to the newly crated line type
     pf_line.SetAttribute("typ_id", pf_line_type)
 

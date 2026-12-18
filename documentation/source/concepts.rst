@@ -84,6 +84,70 @@ As noted in `Python dataclass <https://docs.python.org/3/library/dataclasses.htm
 As of now, this immutability is not enforced.
 However, Components are usually created, removed or replaced -- not mutated.
 
+Coordinate Handling
+^^^^^^^^^^^^^^^^^^^
+
+The GDF uses the WGS 84 geographic coordinate reference system
+(`EPSG:4326 <https://epsg.io/4326>`_).
+
+All geographic coordinates are stored in decimal degrees using
+the following order:
+
+.. code-block:: python
+
+   (latitude, longitude)
+
+Latitude ranges from -90 to +90 degrees, and longitude ranges
+from -180 to +180 degrees.
+
+A single geographic point is represented by a tuple:
+
+.. code-block:: python
+
+   coords = (49.0069, 8.4037)
+
+A geographic route, such as a transmission line, is represented
+by a list of coordinate tuples:
+
+.. code-block:: python
+
+   coords = [
+       (49.0069, 8.4037),
+       (49.0075, 8.4050),
+       (49.0080, 8.4060),
+   ]
+
+If geographic coordinates are unavailable, ``None`` is used.
+
+Importers must ensure that geographic coordinates follow the
+GDF coordinate reference system and coordinate order.
+
+Exporters must convert the GDF coordinates to the coordinate
+order and reference system required by the target platform.
+
+Coordinates from other reference systems must be transformed
+to EPSG:4326 before being stored in the GDF.
+
+Schematic positions and artificial plotting coordinates must
+not be interpreted as geographic coordinates.
+
+Platform-specific coordinate handling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **PowerFactory:** Geographic point coordinates are represented
+  using the ``GPSlat`` and ``GPSlon`` attributes.
+  Line routes are represented using ``GPScoords``.
+  The importer assumes that geographic coordinates are already
+  in WGS 84 (EPSG:4326). No CRS transformation is performed.
+* **pandapower:** WGS 84 geographic coordinates use the
+  (longitude, latitude) order and require coordinate reordering.
+* **PyPSA:** For WGS 84 geographic coordinates, x represents
+  longitude and y represents latitude.
+* **GeoJSON:** Geographic coordinates use the
+  (longitude, latitude) order.
+* **JMDL:** Geographic center coordinates use the
+  (latitude, longitude, altitude) order. Altitude is not stored
+  in the GDF.
 
 Default Values
 ^^^^^^^^^^^^^^

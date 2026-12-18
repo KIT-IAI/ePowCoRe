@@ -9,6 +9,7 @@ from epowcore.gdf.generators.generator import Generator
 from epowcore.gdf.transformers.transformer import Transformer
 from epowcore.jmdl.jmdl_converter import JmdlConverter
 from epowcore.jmdl.jmdl_model import JmdlModel
+from helpers.gdf_schema_validation import assert_valid_gdf_json
 
 
 class JmdlGenericConversionTest(unittest.TestCase):
@@ -22,6 +23,7 @@ class JmdlGenericConversionTest(unittest.TestCase):
             json_data = json.loads(file.read())
         converter = JmdlConverter()
         core_model = converter.to_gdf(JmdlModel.from_dict(json_data))
+        assert_valid_gdf_json(core_model)
         self.assertEqual(len(core_model.type_list(Bus)), 9)
         self.assertEqual(len(core_model.type_list(Generator)), 3)
 
@@ -32,6 +34,7 @@ class JmdlGenericConversionTest(unittest.TestCase):
             json_str = file.read()
         converter = JmdlConverter()
         core_model = converter.json_to_gdf(json_str)
+        assert_valid_gdf_json(core_model)
         jmdl_2 = converter.from_gdf(core_model, "jmdl").to_json()
         with open("tests/out/model_2.jmdl", "w", encoding="utf8") as file:
             file.write(jmdl_2)
