@@ -1,0 +1,36 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/KIT-IAI/ePowCoRe/main/epowcore/gdf/schemas/bus.schema.json",
+    "title": "GDF Bus",
+    "type": "object",
+    "allOf": [
+        {
+            "$ref": "component.schema.json"
+        }
+    ],
+    "required": [
+        "lf_bus_type"
+    ],
+    "properties": {
+        "lf_bus_type": {
+            "type": "string",
+            "enum": [
+                "PQ",
+                "PV",
+                "SL",
+                "ISO"
+            ]
+        },
+        "nominal_voltage": {
+            "type": "number"
+        },
+        "bus_type": {
+            "type": "string",
+            "enum": [
+                "BUSBAR",
+                "JUNCTION",
+                "INTERNAL"
+            ]
+        }
+    }
+}

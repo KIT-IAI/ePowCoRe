@@ -4,6 +4,7 @@ import pandapower as pp
 import pytest
 from epowcore.pandapower.pandapower_converter import PandapowerConverter
 from epowcore.pandapower.pandapower_model import PandapowerModel
+from helpers.gdf_schema_validation import assert_valid_gdf_json
 
 
 def test_model_metadata_roundtrip():
@@ -47,6 +48,7 @@ def test_pandapower_model_metadata_import():
     core_model = converter.to_gdf(
         PandapowerModel(network=network)
     )
+    assert_valid_gdf_json(core_model)
 
     assert core_model.name == "Test Grid"
     assert core_model.model_version == "1.2"
@@ -65,6 +67,7 @@ def test_pandapower_metadata_roundtrip():
     gdf_model = converter.to_gdf(
         PandapowerModel(network=network)
     )
+    assert_valid_gdf_json(gdf_model)
 
     reconstructed = converter.from_gdf(
         core_model=gdf_model,
@@ -119,6 +122,7 @@ def test_jmdl_metadata_roundtrip():
 
     # JMDL -> GDF
     reconstructed = converter.to_gdf(jmdl_model)
+    assert_valid_gdf_json(reconstructed)
 
     assert reconstructed.name == "Test Grid"
     assert reconstructed.model_version == "1.2"

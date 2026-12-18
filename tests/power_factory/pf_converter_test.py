@@ -7,6 +7,7 @@ from helpers.gdf_component_creator import GdfTestComponentCreator
 from epowcore.gdf.transformers.two_winding_transformer import TwoWindingTransformer
 from epowcore.power_factory.from_gdf.components.line import create_line
 from epowcore.power_factory.power_factory_converter import PFModel, PowerFactoryConverter
+from helpers.gdf_schema_validation import assert_valid_gdf_json
 
 
 class PFConverterTest(unittest.TestCase):
@@ -16,6 +17,7 @@ class PFConverterTest(unittest.TestCase):
         """Test if the CoreModel extraction from the Minimal PF model throws errors."""
         converter = PowerFactoryConverter()
         core_model = converter.to_gdf(PFModel("Minimal"))
+        assert_valid_gdf_json(core_model)
 
         self.assertEqual(core_model.base_frequency, 50.0)
         self.assertEqual(len(core_model.graph.nodes), 10)

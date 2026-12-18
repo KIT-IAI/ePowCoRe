@@ -1,0 +1,56 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/KIT-IAI/ePowCoRe/main/epowcore/gdf/schemas/component.schema.json",
+    "title": "GDF Component",
+    "description": "Common properties of a GDF component.",
+    "type": "object",
+    "required": [
+        "uid",
+        "name"
+    ],
+    "properties": {
+        "uid": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "name": {
+            "type": "string"
+        },
+        "coords": {
+            "$ref": "#/$defs/coordinates"
+        },
+        "connector_names": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "additionalProperties": true,
+    "$defs": {
+        "coordinate_pair": {
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "coordinates": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "#/$defs/coordinate_pair"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/coordinate_pair"
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,94 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/KIT-IAI/ePowCoRe/main/epowcore/gdf/schemas/gdf.schema.json",
+    "title": "Generic Data Format",
+    "description": "Schema for GDF version 1 JSON files.",
+    "type": "object",
+    "required": [
+        "base_frequency",
+        "version",
+        "components",
+        "graph"
+    ],
+    "properties": {
+        "base_frequency": {
+            "type": "number"
+        },
+        "base_mva": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "version": {
+            "type": "integer",
+            "const": 1
+        },
+        "name": {
+            "type": "string"
+        },
+        "model_version": {
+            "type": "string"
+        },
+        "components": {
+            "$ref": "#/$defs/components"
+        },
+        "graph": {
+            "$ref": "#/$defs/graph"
+        }
+    },
+    "additionalProperties": false,
+    "$defs": {
+        "components": {
+            "type": "object",
+            "patternProperties": {
+                "^\\('epowcore\\.gdf\\.bus\\.Bus',": {
+                    "$ref": "bus.schema.json"
+                },
+                "^\\('epowcore\\.gdf\\.tline\\.TLine',": {
+                    "$ref": "tline.schema.json"
+                },
+                "^\\('epowcore\\.gdf\\.port\\.Port',": {
+                    "$ref": "port.schema.json"
+                },
+                "^\\('epowcore\\.gdf\\.subsystem\\.Subsystem',": {
+                    "$ref": "#/$defs/subsystem"
+                }
+            },
+            "additionalProperties": {
+                "$ref": "component.schema.json"
+            }
+        },
+        "graph": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "object",
+                "additionalProperties": {
+                    "$ref": "connection.schema.json"
+                }
+            }
+        },
+        "subsystem": {
+            "allOf": [
+                {
+                    "$ref": "component.schema.json"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "components",
+                        "graph"
+                    ],
+                    "properties": {
+                        "components": {
+                            "$ref": "#/$defs/components"
+                        },
+                        "graph": {
+                            "$ref": "#/$defs/graph"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
