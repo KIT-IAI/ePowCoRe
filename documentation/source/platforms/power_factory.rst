@@ -35,6 +35,7 @@ Supported Blocks
 Implementation
 --------------
 
-The PowerFactoryExtractor is implemented as a class that inherits from the BaseExtractor class. It uses the project name and study case name as a tuple to identify the model.
+The PowerFactoryExtractor is implemented as a class that inherits from the BaseExtractor class.
+It uses the project name and study case name as a tuple to identify the model.
 
 The importer is implemented in the PowerFactoryExtractor class and mostly maps components directly.

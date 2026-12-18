@@ -8,13 +8,15 @@ JMDL format
 eASiMOV saves models in the *zipped JSON Model (\*.zjm)* format, which is a zip file containing a JSON file with the *model data (\*.jmdl)* and additional data if required.
 
 Generic Model Converter can read and write the JMDL format, so zjm files need to be unzipped first.
-GDF parses the JMDL format from json into python objects and therefore only supports one version of the file format (*0.6*). The model can be found in ``epowcore/jmdl/jmdl_model.py``. 
+GDF parses the JMDL format from json into python objects and therefore only supports one version of the file format (*0.6*).
+The model can be found in ``epowcore/jmdl/jmdl_model.py``.
 Most missing values are replaced with default values that can be changed in the configuration file (:doc:`/configuration`).
 
 Default values are also set during export, so the priority system for the configuration file can be used to create export profiles for different scenarios.
 
 .. note:: 
-   eASiMOV will throw a vague error mentioning a failure to parse SuperBlock '/' if connections to ports not found in the block are present. If this happens during development, check the connections generated during export for errors.
+   eASiMOV will throw a vague error mentioning a failure to parse SuperBlock '/' if connections to ports not found in the block are present.
+   If this happens during development, check the connections generated during export for errors.
 
 
 Super Blocks and Subsystems

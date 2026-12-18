@@ -18,7 +18,8 @@ Setup
 .. note:: 
 
     Some tests are really slow (*looking at you, Matlab*) and might not be necessary to run every time.
-    We place these cases in the ``tests_slow`` folder. If you just want to run the "fast" tests, run ``pytest tests/``.
+    We place these cases in the ``tests_slow`` folder.
+    If you just want to run the "fast" tests, run ``pytest tests/``.
 
 
 The following command yields more insights into the testing procedure:
@@ -37,7 +38,8 @@ General Guidelines
 ------------------
 
 - The file/folder structure of the tests should follow the structure in the source folder.
-- Create **real** unit tests: test each function/method individually -- mock if necessary. Make it clear what is tested where.
+- Create **real** unit tests: test each function/method individually -- mock if necessary.
+  Make it clear what is tested where.
 
 
 Tips & Tricks
@@ -51,7 +53,8 @@ An example for this would be the ``Configuration`` class that provides access to
 
 .. warning:: 
 
-    Singleton instances stay intact between different test case runs! Thus, it is a good idea to clear them before/after every run.
+    Singleton instances stay intact between different test case runs!
+    Thus, it is a good idea to clear them before/after every run.
 
 In some cases, you might want to manipulate a singleton in order to get reliable test results.
 For example, you could manipulate the ``Configuration`` singleton to always return a value that you define in your test.

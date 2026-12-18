@@ -31,6 +31,7 @@ In the vast domain of power system modeling, this project focuses on the most im
    :glob:
    :caption: Development
 
+   conversion_implementation_guide
    testing
    documentation
 

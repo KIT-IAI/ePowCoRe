@@ -90,7 +90,8 @@ The relevant variant is selected via the `variant label <https://de.mathworks.co
 
 The ``extra_params`` dictionary can be used to further modify the subsystem.
 The keys are relative to the subsystem, e.g. ``{'IEEEST1A.R' : 0.1}`` will set the ``R`` parameter of the ``IEEEST1A`` component in the subsystem.
-The ``lower_subsystem_variant_labels`` parameter can be used to modify the variant labels of subsystems within the subsystem. This even works for Variant Subsystems multiple layers deep.
+The ``lower_subsystem_variant_labels`` parameter can be used to modify the variant labels of subsystems within the subsystem.
+This even works for Variant Subsystems multiple layers deep.
 
 
 Simscape → GDF
